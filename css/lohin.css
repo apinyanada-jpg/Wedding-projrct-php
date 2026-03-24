@@ -1,0 +1,337 @@
+/* ---- 1. CSS Variables (คุมโทนน้ำตาล-ขาวนวล-เหลือง) ---- */
+:root {
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    --color-primary-dark: #6C5441;      /* ⬇️ น้ำตาลเข้มหลัก ⬇️ */
+    --color-caramel-medium: #A98C7B;    /* น้ำตาลคาราเมลกลาง */
+    --color-creamy-white: #FFFAF0;      /* ขาวนวลออกเหลือง (พื้นหลังฟอร์ม) */
+    --color-light-beige: #F8F4E3;       /* เบจอ่อน (พื้นหลัง Body) */
+    --color-text-dark: #4A4A4A;         /* สีข้อความเข้ม */
+    --color-text-light: #FBF4E8;        /* สีข้อความอ่อน */
+    --color-placeholder: #C5C5C5;
+    
+    /* สี Social Media */
+    --color-google: #DB4437;
+    --color-facebook: #4267B2;
+    --color-twitter: #1DA1F2;
+}
+
+/* ⬇️ Keyframe สำหรับ Pop-up Input (ลูกเล่นเด้งของ input) ⬇️ */
+@keyframes popIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+/* ⬇️ Keyframe สำหรับการแสดงผลของ Card ⬇️ */
+@keyframes revealCard {
+    from { opacity: 0; transform: translateY(30px) scale(0.95); }
+    to { opacity: 1; transform: translateY(0) scale(1); }
+}
+
+
+/* ---- 2. Global Styles ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: var(--font-body);
+}
+
+body {
+    background-color: var(--color-light-beige); /* พื้นหลังสีเบจอ่อน */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow: hidden; 
+}
+
+
+/* ---- 3. Card Container (กล่องหลักที่นูนออกมา) ---- */
+
+.login-card {
+    width: 90%;
+    max-width: 950px;
+    background-color: var(--color-creamy-white); /* พื้นหลังขาวนวล */
+    border-radius: 20px; /* มุมโค้งมากขึ้น */
+    overflow: hidden;
+    
+    /* ⬇️ [มิติ] เงาแบบนุ่มนวลและลึกขึ้น ⬇️ */
+    box-shadow: 0 30px 60px rgba(0, 0, 0, 0.25), 0 10px 20px rgba(0, 0, 0, 0.1);
+    
+    /* ⬇️ [ลูกเล่น Pop-up] Animation ตอนเปิดหน้า ⬇️ */
+    opacity: 0;
+    transform: translateY(30px) scale(0.95);
+    animation: revealCard 0.9s cubic-bezier(0.2, 0.8, 0.2, 1) forwards;
+}
+
+.dual-panel-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr; /* กล่องต้อนรับใหญ่กว่าเล็กน้อย */
+    min-height: 600px;
+}
+
+
+/* ---- 4. Welcome Panel (คอลัมน์ซ้าย - ปรับสีและมิติ) ---- */
+
+.welcome-panel {
+    background: linear-gradient(135deg, var(--color-primary-dark) 0%, var(--color-caramel-medium) 100%); 
+    color: var(--color-text-light); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    padding: 40px;
+    text-align: center;
+    z-index: 1; 
+}
+
+.welcome-panel::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    right: -40px; /* ยื่นเข้าไปในฟอร์มมากขึ้น */
+    width: 80px;
+    height: 100%;
+    background: var(--color-caramel-medium);
+    clip-path: polygon(100% 0, 100% 100%, 0% 100%, 30% 0);
+    z-index: 0; 
+    box-shadow: -5px 0 15px rgba(0,0,0,0.1); 
+}
+
+.welcome-panel h2 {
+    font-family: var(--font-heading); 
+    font-size: 3rem; 
+    margin-bottom: 15px;
+    color: var(--color-text-light);
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.3); 
+}
+.welcome-panel p {
+    font-size: 1.05rem;
+    margin-bottom: 35px;
+    line-height: 1.6;
+    max-width: 280px; 
+}
+
+/* ⬇️ ปุ่มเปลี่ยนโหมด (ปรับสไตล์ให้เข้ากับธีม) ⬇️ */
+.switch-btn {
+    padding: 12px 35px;
+    border: 2px solid var(--color-text-light); 
+    background: none;
+    color: var(--color-text-light);
+    border-radius: 50px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: var(--font-body);
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3); /* ⬇️ เพิ่มมิติให้ปุ่ม ⬇️ */
+}
+.switch-btn:hover {
+    background-color: var(--color-accent-text); 
+    color: var(--color-primary-dark);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 15px rgba(0,0,0,0.4);
+}
+
+
+/* ---- 5. Form Panel (คอลัมน์ขวา - ฟอร์มหลัก) ---- */
+
+.form-panel {
+    padding: 50px 60px;
+    background-color: var(--color-creamy-white);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    position: relative;
+}
+.form-panel h1 {
+    font-family: var(--font-heading);
+    color: var(--color-primary-dark);
+    font-size: 2.8rem; 
+    margin-bottom: 40px;
+    text-shadow: 1px 1px 0px var(--color-light-beige); 
+}
+
+/* ⬇️ Input Fields (มิติและลูกเล่น) ⬇️ */
+.input-group {
+    margin-bottom: 25px;
+    position: relative;
+}
+.input-group label {
+    display: block;
+    font-weight: 600; 
+    color: var(--color-text-dark);
+    margin-bottom: 8px;
+    font-size: 0.95rem;
+}
+.input-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid var(--color-caramel-medium); 
+    background-color: var(--color-light-beige); 
+    border-radius: 8px; 
+    font-size: 1rem;
+    color: var(--color-primary-dark);
+    transition: all 0.3s ease;
+    
+    /* ⬇️ [มิติ] เงาแบบนุ่ม (Inset) ⬇️ */
+    box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.1); 
+}
+.input-group input:focus {
+    outline: none;
+    border-color: var(--color-primary-dark); 
+    /* ⬇️ [ลูกเล่น] เงาแบบ Pop-up/นูน ⬇️ */
+    box-shadow: 0 0 0 3px rgba(176, 137, 104, 0.2), inset 0 1px 3px rgba(0, 0, 0, 0.15);
+    transform: translateY(-1px);
+}
+.input-group input::placeholder {
+    color: var(--color-placeholder);
+    opacity: 0.8;
+}
+
+/* ⬇️ ลิงก์ Forgot Password ⬇️ */
+.forgot-link {
+    text-align: right;
+    margin-bottom: 30px;
+    font-size: 0.9rem;
+}
+.forgot-link a {
+    color: var(--color-caramel-medium);
+    text-decoration: none;
+    font-weight: 600;
+    transition: color 0.3s ease;
+}
+.forgot-link a:hover {
+    color: var(--color-primary-dark);
+    text-decoration: underline;
+}
+
+/* ⬇️ ปุ่ม Submit (ปรับให้ดู Pop/นูน) ⬇️ */
+.submit-btn {
+    width: 100%;
+    padding: 15px; 
+    border: none;
+    border-radius: 50px; 
+    font-size: 1.15rem; 
+    font-weight: bold;
+    color: var(--color-text-light); 
+    cursor: pointer;
+    
+    /* ⬇️ [ดีไซน์] Gradient น้ำตาลเข้ม ⬇️ */
+    background: linear-gradient(90deg, var(--color-caramel-medium), var(--color-primary-dark));
+    
+    /* ⬇️ [มิติ] เงาแบบนุ่มนวลและลึกขึ้น ⬇️ */
+    box-shadow: 0 12px 25px rgba(127, 85, 57, 0.4), 0 5px 10px rgba(127, 85, 57, 0.2);
+    
+    transition: all 0.3s ease;
+    margin-bottom: 40px; 
+}
+.submit-btn:hover {
+    transform: translateY(-3px); /* ⬇️ ลูกเล่นยกตัวขึ้น ⬇️ */
+    box-shadow: 0 18px 35px rgba(127, 85, 57, 0.6), 0 8px 15px rgba(127, 85, 57, 0.3);
+}
+
+
+/* ---- 6. Social Login Section (ปรับดีไซน์ให้ Pop/นูน) ---- */
+
+.social-login-section {
+    text-align: center;
+    padding-top: 20px;
+}
+
+.or-divider {
+    font-size: 0.95rem;
+    color: var(--color-placeholder);
+    margin-bottom: 25px;
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.or-divider span {
+    background-color: var(--color-creamy-white); /* ให้ข้อความ OR อยู่บนเส้น */
+    padding: 0 10px;
+    position: relative;
+    z-index: 1;
+}
+.or-divider::before,
+.or-divider::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--color-placeholder);
+    margin: 0 15px;
+}
+
+.social-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr); 
+    gap: 15px; 
+}
+
+.social-btn {
+    padding: 12px 10px; 
+    border: none;
+    border-radius: 50px;
+    color: var(--color-text-light); 
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+    
+    /* ⬇️ [มิติ] เงาแบบนุ่มนวล ⬇️ */
+    box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
+}
+
+.social-btn i {
+    margin-right: 10px; 
+    font-size: 1.2rem; 
+}
+
+.social-btn:hover {
+    transform: translateY(-2px); /* ⬇️ ลูกเล่นยกตัวขึ้น ⬇️ */
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* ⬇️ สีปุ่ม Social (ใช้สีมาตรฐานเพื่อให้จดจำง่าย) ⬇️ */
+.google-btn { background-color: var(--color-google); }
+.facebook-btn { background-color: var(--color-facebook); }
+
+/* ⬇️ ปุ่ม Twitter (จัดแถวใหม่) ⬇️ */
+.twitter-btn {
+    background-color: var(--color-twitter);
+    grid-column: span 2; 
+    width: 60%; 
+    margin: 0 auto;
+}
+
+/* ---- 7. Responsive Design (ปรับให้เข้ากับขนาดหน้าจอ) ---- */
+@media (max-width: 850px) {
+    .dual-panel-grid {
+        grid-template-columns: 1fr; /* บนมือถือ ให้เป็น 1 คอลัมน์ */
+        min-height: auto;
+    }
+    .welcome-panel {
+        padding: 30px;
+    }
+    .welcome-panel::after {
+        display: none; /* ซ่อนเส้นตัดบนมือถือ */
+    }
+    .form-panel {
+        padding: 40px 30px;
+    }
+    .form-panel h1 {
+        font-size: 2.2rem;
+        margin-bottom: 30px;
+    }
+    .social-grid {
+        grid-template-columns: 1fr; /* ปุ่ม social เรียงเป็นแถวเดียว */
+    }
+    .twitter-btn {
+        width: 100%; /* ปุ่ม Twitter เต็มความกว้าง */
+    }
+}

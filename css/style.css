@@ -1,0 +1,1822 @@
+/* ---- 1. CSS Variables (กำหนดสีและฟอนต์หลัก) ---- */
+:root {
+    --font-heading: 'Playfair Display', serif;
+    --font-body: 'Montserrat', sans-serif;
+    
+    /* สีตามภาพ (สีแทน/น้ำตาลอ่อน) */
+    --color-tan-light: #fdfaf6; /* สีครีมอ่อนมาก */
+    --color-tan-medium: #e9e2d9; /* สีแทนสำหรับ Nav/Footer */
+    --color-tan-dark: #c0a98e;  /* สีแทนเข้ม (Accent) */
+    
+    --color-text: #333333;
+    --color-text-muted: #555555;
+    --color-white: #ffffff;
+    --color-border: #e0d5c6; /* สีเส้นคั่น */
+}
+
+/* ⬇️ [เพิ่ม/แก้ไข] Keyframe สำหรับ Animation (Fade In Up) ⬇️ */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px); /* เริ่มต้นอยู่ต่ำกว่าปกติ 30px */
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0); /* จบที่ตำแหน่งปกติ */
+    }
+}
+
+/* ---- โค้ดรอโหลดหน้า---- */
+/* 1. กำหนดรูปแบบ Preloader ทั้งหมด */
+#preloader {
+    position: fixed; /* ให้อยู่ด้านบนสุดเสมอ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: #FFF; /* สีพื้นหลังของหน้าโหลด (ใช้สีขาวหรือสีครีมของธีมคุณ) */
+    z-index: 9999; /* ให้มันอยู่เหนือทุกองค์ประกอบ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* 2. กำหนดรูปแบบวงกลมหมุน */
+.loader-container {
+    width: 100px;
+    height: 100px;
+    border: 8px solid #f3f3f3; /* วงกลมด้านนอกสีอ่อน */
+    border-top: 8px solid #9B7D5F; /* วงกลมด้านบนสีเข้ม (ใช้สีหลักของธีม) */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: spin 1s linear infinite; /* กำหนดให้หมุน */
+}
+
+/* 3. กำหนดอิโมจิอาหาร */
+.food-emoji {
+    font-size: 40px; /* ขนาดของอิโมจิ */
+    position: absolute; /* ให้อยู่ตรงกลางของวงกลมพอดี */
+    /* ไม่ต้องให้หมุนตามวงกลม */
+}
+
+/* 4. การเคลื่อนไหว (Animation) การหมุน */
+@keyframes spin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+/* ---- โค้ดรอโหลดหน้า---- */
+
+/* ---- 2. Global Styles ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-body);
+    /* พื้นหลังหลักของ body จะเป็นสีขาว */
+    background-color: var(--color-white);
+    color: var(--color-text);
+    line-height: 1.7;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+h1, h2, h3, h4 {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    margin-bottom: 15px;
+}
+
+h1 { font-size: 3.5rem; }
+h2 { font-size: 2.5rem; text-align: center; margin-bottom: 40px; }
+h3 { font-size: 1.5rem; }
+h4 { font-size: 1.2rem; }
+
+/* ไม่ใช้ padding กับ section โดยตรงแล้ว */
+/* section { 
+    padding: 80px 0;
+} */
+
+/* ---- 3. Component Styles (Buttons) ---- */
+.btn-outline {
+    display: inline-block;
+    padding: 8px 22px;
+    border: 2px solid var(--color-tan-dark);
+    color: var(--color-tan-dark);
+    text-decoration: none;
+    border-radius: 5px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    
+    /* ⬇️ [คงไว้] ระยะห่างปุ่ม ⬇️ */
+    margin-top: 15px;
+}
+.btn-outline:hover {
+    background-color: var(--color-tan-dark);
+    color: var(--color-white);
+}
+
+/* ---- 4. Section Styles (แก้ไขใหม่) ---- */
+
+.footer {
+    /* สีพื้นหลัง Navbar ตามภาพ */
+    background-color: var(--color-tan-medium); 
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+
+/* Navbar */
+.navbar {
+    /* สีพื้นหลัง Navbar ตามภาพ */
+    background-color: var(--color-tan-medium); 
+    border-bottom: 1px solid var(--color-border);
+    padding: 20px 0;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+.navbar .container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    color: var(--color-text);
+    text-decoration: none;
+}
+.nav-links {
+    list-style: none;
+    display: flex;
+    align-items: center;
+    padding: 0;
+    margin: 0;
+}
+
+.nav-links li {
+    position: relative;
+}
+
+.nav-links > li {
+    margin-left: 20px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: var(--color-text);
+    padding: 10px;
+    display: block;
+}
+
+/* ===== Dropdown ===== */
+
+.dropdown-menu {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background: #fff;
+    min-width: 180px;
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: none;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+
+.dropdown-menu li {
+    border-bottom: 1px solid #eee;
+}
+
+.dropdown-menu li:last-child {
+    border-bottom: none;
+}
+
+.dropdown-menu a {
+    padding: 10px 15px;
+}
+
+/* แสดง dropdown เมื่อ hover */
+.dropdown:hover .dropdown-menu {
+    display: block;
+}
+
+/* hover effect */
+.nav-links a:hover {
+    background: #f5f5f5;
+}
+/* Hero Section */
+.hero {
+    padding: 60px 0;
+    /* พื้นหลัง Hero เป็นสีขาว */
+    background-color: var(--color-white); 
+}
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 0; /* เอา gap ออก เพื่อให้เส้นคั่นติดกัน */
+}
+.hero-images {
+    /* พื้นหลังฝั่งซ้ายเป็นสีแทน */
+    background-color: var(--color-tan-medium);
+    display: flex;
+    gap: 20px;
+    padding: 40px;
+    height: 100%;
+}
+.hero-images img {
+    width: 50%;
+    object-fit: cover;
+    border-radius: 5px;
+}
+
+.hero-text {
+    /* เอา padding-left ออก เพราะเราจะใช้ flexbox จัดตรงกลางแทน */
+    /* padding-left: 60px; */ 
+    
+    display: flex; /* เปิดใช้งาน flexbox */
+    flex-direction: column; /* จัดเรียงองค์ประกอบในแนวตั้ง */
+    justify-content: center; /* จัดให้อยู่กึ่งกลางในแนวตั้ง */
+    align-items: center; /* จัดให้อยู่กึ่งกลางในแนวนอน */
+    text-align: center; /* จัดข้อความให้อยู่กึ่งกลาง */
+    height: 100%; /* สำคัญมาก เพื่อให้ flexbox มีพื้นที่จัดกึ่งกลาง */
+    padding: 20px; /* เพิ่ม padding รอบๆ ข้อความเล็กน้อย */
+}
+.hero-text p {
+    font-size: 1.5rem;
+    font-family: var(--font-heading);
+    line-height: 1.4;
+    color: var(--color-text-muted);
+}
+
+/* About Section (Parallax) */
+.about {
+    padding: 80px 0;
+    /* พื้นหลัง About เป็นสีแทน */
+    background-color: var(--color-tan-medium);
+}
+.about-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    /* ⬇️ [แก้ไข] เพิ่มช่องว่างระหว่างกล่องซ้าย-ขวา ⬇️ */
+    gap: 40px; 
+    align-items: flex-start;
+}
+.about-image {
+    overflow: hidden; 
+    border-radius: 5px;
+    /* พื้นหลังฝั่งซ้ายเป็นสีขาว */
+    background-color: var(--color-white);
+    padding: 30px;
+    height: 100%;
+    
+    /* ⬇️ [เพิ่ม] เพิ่มเงาและ Animation ให้รูปภาพ About Us ⬇️ */
+    box-shadow: 0 8px 25px rgba(0,0,0,0.1); /* เงาชัดขึ้น */
+    opacity: 0; /* เริ่มต้นซ่อน */
+    animation: fadeInUp 0.8s ease-out 0.2s forwards; /* ค่อยๆ เด้งขึ้นมาเมื่อโหลด */
+}
+#parallax-img {
+    width: 100%;
+    object-fit: cover;
+    transition: transform 0.2s ease-out; 
+}
+
+/* ⬇️ [แก้ไข] เปลี่ยน .about-text ให้เป็น "กล่อง" ที่มี "มิติ" และ "ลูกเล่น" ⬇️ */
+.about-text {
+    background-color: var(--color-white); /* ทำให้เป็นกล่องสีขาว */
+    padding: 40px; /* เพิ่ม padding รอบทิศทาง */
+    border-radius: 5px; /* เพิ่มขอบมน */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1); /* เพิ่ม "มิติ" (เงา) ให้ชัดขึ้น */
+    transition: transform 0.3s ease, box-shadow 0.3s ease; /* เพิ่ม "ลูกเล่น" */
+    
+    /* ⬇️ [เพิ่ม] เพิ่ม Animation ให้กล่องข้อความ About Us ⬇️ */
+    opacity: 0; /* เริ่มต้นซ่อน */
+    animation: fadeInUp 0.8s ease-out 0.4s forwards; /* ค่อยๆ เด้งขึ้นมาเมื่อโหลด */
+}
+
+/* ⬇️ [คงไว้] เพิ่ม "ลูกเล่น" (hover effect) ⬇️ */
+.about-text:hover {
+    transform: translateY(-5px); /* ขยับกล่องขึ้นเล็กน้อย */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15); /* เพิ่มเงาให้เข้มขึ้นตอน hover */
+}
+
+/* ⬇️ [แก้ไข] ขยับปุ่มให้ชิดข้อความ (โดยลด margin ล่างของ p) ⬇️ */
+.about-text p {
+    margin-bottom: 15px; /* เพิ่ม margin-bottom ให้ p เล็กน้อย ให้ปุ่มไม่ชิดเกินไป */
+}
+
+.about-text h2 {
+    text-align: left;
+}
+/* "เส้นสีสวยๆ" ใต้หัวข้อ About Us */
+.about-text h2::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 3px;
+    background-color: var(--color-tan-dark);
+    margin-top: 10px;
+}
+
+.about-detail-img {
+    margin-top: 30px;
+    border-radius: 5px;
+    width: 100%; /* เพิ่มความกว้างให้เต็มกล่องข้อความ */
+    object-fit: cover; /* ทำให้ภาพดูดี */
+    height: 250px; /* กำหนดความสูง (ปรับได้ตามชอบ) */
+
+    /* ⬇️ [เพิ่ม] เพิ่ม Animation ให้รูปภาพรองใน About Us ⬇️ */
+    opacity: 0; /* เริ่มต้นซ่อน */
+    animation: fadeInUp 0.8s ease-out 0.6s forwards; /* ค่อยๆ เด้งขึ้นมาเมื่อโหลด */
+}
+
+
+/* Services Section */
+.services {
+    /* พื้นหลัง Services เป็นสีแทน */
+    background-color: var(--color-tan-medium);
+    padding: 80px 0;
+    
+    /* ⬇️ [คงไว้] เปลี่ยนสีและความหนาของเส้นคั่น ⬇️ */
+    border-top: 2px solid var(--color-tan-dark);
+}
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    /* เส้นคั่นตาราง */
+    border-left: 1px solid var(--color-border);
+}
+.service-item {
+    text-align: center;
+    padding: 40px;
+    /* เส้นคั่นตาราง */
+    border-right: 1px solid var(--color-border);
+    border-bottom: 1px solid var(--color-border);
+    /* พื้นหลังกล่องเป็นสีขาว */
+    background-color: var(--color-white);
+    
+    /* ⬇️ [คงไว้] เพิ่ม flexbox เพื่อจัดปุ่มให้อยู่ล่างสุด ⬇️ */
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+
+    /* ⬇️ [เพิ่ม] เพิ่มเงาและ Animation ให้แต่ละกล่อง Service ⬇️ */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* เพิ่มเงา */
+    opacity: 0; /* เริ่มต้นซ่อน */
+    animation: fadeInUp 0.8s ease-out forwards; /* ค่อยๆ เด้งขึ้นมาเมื่อโหลด */
+}
+
+/* ⬇️ [เพิ่ม] เพิ่มดีเลย์ให้กับ Animation ของแต่ละ Service item ⬇️ */
+.services-grid .service-item:nth-child(1) { animation-delay: 0.1s; }
+.services-grid .service-item:nth-child(2) { animation-delay: 0.3s; }
+.services-grid .service-item:nth-child(3) { animation-delay: 0.5s; }
+
+
+.service-item img {
+    border-radius: 5px;
+    margin-bottom: 15px;
+}
+
+/* ⬇️ [คงไว้] ลบบล็อก .service-item.text-only ออก เพื่อให้กล่อง 02 เป็นสีขาว ⬇️ */
+/*
+.service-item.text-only {
+    background-color: var(--color-tan-medium); 
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+}
+*/
+
+/* Team Section */
+.team {
+    padding: 0; /* ไม่ใช้ padding ที่ section แม่ */
+}
+.team-header {
+    /* หัวข้อ Why Choose Us พื้นหลังสีขาว */
+    background-color: var(--color-white);
+    padding: 80px 0 40px 0;
+}
+.team-content {
+    /* ส่วนเนื้อหา 4 กล่อง พื้นหลังสีแทน */
+    background-color: var(--color-tan-medium);
+    padding: 60px 0 80px 0;
+}
+.team-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+.team-member {
+    text-align: center;
+    /* การ์ดเป็นสีขาว */
+    background-color: var(--color-white);
+    padding: 20px;
+    border-radius: 5px;
+    border: 1px solid var(--color-border);
+
+    /* ⬇️ [เพิ่ม] เพิ่มเงาและ Animation ให้แต่ละกล่อง Team Member ⬇️ */
+    box-shadow: 0 5px 15px rgba(0,0,0,0.05); /* เพิ่มเงา */
+    opacity: 0; /* เริ่มต้นซ่อน */
+    animation: fadeInUp 0.8s ease-out forwards; /* ค่อยๆ เด้งขึ้นมาเมื่อโหลด */
+}
+
+/* ⬇️ [เพิ่ม] เพิ่มดีเลย์ให้กับ Animation ของแต่ละ Team Member ⬇️ */
+.team-grid .team-member:nth-child(1) { animation-delay: 0.1s; }
+.team-grid .team-member:nth-child(2) { animation-delay: 0.3s; }
+.team-grid .team-member:nth-child(3) { animation-delay: 0.5s; }
+.team-grid .team-member:nth-child(4) { animation-delay: 0.7s; }
+
+
+.team-member img {
+    width: 150px;
+    height: 150px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 15px;
+}
+.team-member p {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+}
+
+/* Footer */
+.footer {
+    background-color: var(--color-tan-medium);
+    text-align: center;
+    padding: 30px 0;
+    margin-top: 0;
+    color: #777;
+    font-size: 0.9rem;
+    
+    /* ⬇️ [คงไว้] เปลี่ยนเส้นคั่น Footer ให้เหมือนกัน ⬇️ */
+    border-top: 2px solid var(--color-tan-dark);
+}
+
+
+/* อันนี้คือจบเพจเเเรกเเล้ว */
+
+
+/* ⬇️ [แก้ไข] นี่คือส่วน ABOUT ที่อัปเกรดใหม่ทั้งหมด (มี Animation สีเปลี่ยน) ⬇️ */
+
+/* ⬇️ Keyframe สำหรับเปลี่ยนสีพื้นหลังกล่องข้อความ ⬇️ */
+@keyframes changeBackgroundColor {
+    0% { background-color: var(--color-white); } /* เริ่มต้นสีขาว */
+    33% { background-color: #f7f3ed; } /* เปลี่ยนไปสีน้ำตาลนวลอ่อนๆ */
+    66% { background-color: var(--color-tan-light); } /* เปลี่ยนไปสีน้ำตาลคาราเมลอ่อนสุด */
+    100% { background-color: var(--color-white); } /* กลับมาสีขาว */
+}
+
+
+.about {
+    background-color: var(--color-tan-light); /* ชั้นนอกสีน้ำตาลคาราเมลอ่อนๆ */
+    padding: 80px 0;
+}
+
+/* สไตล์สำหรับ "กรอบวิดีโอ 3 มิติ" */
+.about-main-image {
+    width: 100%;
+    border-radius: 15px; 
+    height: 500px; 
+    margin-bottom: 60px; 
+    
+    /* ⬇️ [ปรับปรุง] เอฟเฟกต์ "กรอบ 3 มิติ" ให้ดูนุ่มนวลและชัดขึ้น ⬇️ */
+    box-shadow: 0 15px 40px rgba(0,0,0,0.15), /* เงาด้านล่างและข้างให้ชัดขึ้น */
+                inset 0 0 0 10px rgba(255,255,255,0.7); /* กรอบขาวด้านในหนาขึ้น */
+    
+    overflow: hidden; 
+    position: relative; 
+    display: block; 
+}
+
+/* สไตล์สำหรับตัว <video> เอง */
+.about-main-video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+}
+
+/* ตารางสำหรับแบ่งข้อความ (อังกฤษ / ไทย) */
+.about-content-grid {
+    display: grid;
+    grid-template-columns: 1fr 2fr; 
+    gap: 40px;
+    align-items: center;
+}
+
+/* สไตล์สำหรับ "ตัวอักษร 3 มิติ" */
+.about-title {
+    font-family: var(--font-heading);
+    font-size: 3rem; 
+    color: var(--color-text);
+    text-align: right;
+    line-height: 1.3;
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.15); /* ⬇️ ปรับเงาตัวอักษรให้ชัดขึ้น ⬇️ */
+}
+
+/* ⬇️ [ปรับปรุง] สไตล์สำหรับ "กล่องข้อความสีเปลี่ยนไปมา" ⬇️ */
+.about-description {
+    background-color: var(--color-white); /* สีเริ่มต้น */
+    padding: 35px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* เงา (มิติ) */
+    
+    /* ⬇️ นี่คือ Animation ที่ทำให้สีพื้นหลังเปลี่ยนไปมา ⬇️ */
+    animation: changeBackgroundColor 10s ease-in-out infinite alternate; /* 10 วินาที, นวลๆ, วนไปมา */
+}
+
+.about-description p {
+    margin: 0; 
+    line-height: 1.8;
+    font-size: 0.95rem;
+    color: var(--color-text-muted);
+}
+/* ⬆️ [แก้ไข] จบส่วน ABOUT ⬆️  ห้ามเเก้อีกเดี๋ยวพัง */
+/* นี่คือส่วนใหม่ */
+
+/*
+======================================================
+  ⬇️ [ใหม่] สไตล์สำหรับ 4 ส่วนใหม่ (ที่เพิ่มเข้ามา) ⬇️
+====================================================== 
+*/
+
+/* ---------------------------------
+  1. สไตล์ Video Gallery (ใช้ทั้งแบบมืดและสว่าง)
+  (อ้างอิงจากภาพ 152231.jpg และ 152309.jpg)
+--------------------------------- 
+*/
+
+.video-gallery {
+    padding: 80px 0;
+    /* เพิ่มเส้นคั่นสีเข้มด้านบน (ยกเว้นอันแรกสุด) */
+    border-top: 2px solid var(--color-tan-dark);
+}
+
+/* ⬇️ พื้นหลังสำหรับ Gallery แบบมืด ⬇️ */
+.video-gallery.dark-bg {
+    background-color: #2b2019; /* สีน้ำตาลเข้มเกือบดำ (คุมโทน) */
+    /* แบบมืด ไม่ต้องมีเส้นคั่นบน */
+    border-top: none; 
+}
+
+/* ⬇️ พื้นหลังสำหรับ Gallery แบบสว่าง ⬇️ */
+.video-gallery.light-bg {
+    background-color: var(--color-tan-light); /* สีคาราเมลอ่อน (คุมโทน) */
+}
+
+/* ⬇️ ตาราง 3 คอลัมน์สำหรับวิดีโอ ⬇️ */
+.gallery-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 30px; /* เว้นช่องไฟสวยๆ */
+}
+
+/* ⬇️ "กรอบวิดีโอ" (เพิ่มมิติ) ⬇️ */
+.video-item {
+    border-radius: 10px;
+    overflow: hidden; /* ทำให้ขอบมน */
+    
+    /* ⬇️ นี่คือ "มิติ" (เงา) ที่นุ่มนวลแบบมืออาชีพ ⬇️ */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    
+    /* ⬇️ เพิ่ม "กรอบขาว" ด้านใน (เหมือนกรอบ 3 มิติที่วิดีโอ About) ⬇️ */
+    border: 6px solid rgba(255, 255, 255, 0.5); 
+    line-height: 0; /* แก้บั๊กขอบล่าง */
+}
+
+.video-item video {
+    width: 100%;
+    height: 100%;
+    display: block;
+}
+
+
+/* ---------------------------------
+  2. สไตล์ส่วน Food (อาหาร)
+  (อ้างอิงจากภาพ 152249.jpg)
+--------------------------------- 
+*/
+
+.food {
+    background-color: var(--color-tan-light); /* พื้นหลังสีคาราเมลอ่อน */
+    padding: 80px 0;
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+/* ⬇️ ตาราง 2 คอลัมน์ (รูป / ข้อความ) ⬇️ */
+.food-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+
+/* ⬇️ "กรอบรูปอาหาร 3 มิติ" (ด้านซ้าย) ⬇️ */
+.food-image {
+    background-color: var(--color-white); /* กรอบสีขาว */
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* "มิติ" (เงา) */
+}
+.food-image img {
+    width: 100%;
+    border-radius: 10px; /* รูปด้านในก็ขอบมน */
+}
+
+/* ⬇️ "กรอบข้อความ" (ด้านขวา) ⬇️ */
+.food-description {
+    /* (ส่วนนี้ไม่มีกรอบ ตามดีไซน์) */
+}
+
+.food-description h2 {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-text);
+}
+.food-description p {
+    color: var(--color-text-muted);
+    margin-top: 15px;
+    line-height: 1.8;
+}
+
+/* ⬇️ รูปกระทะไฟลุก (ใต้ข้อความ) ⬇️ */
+.food-sub-image {
+    width: 100%;
+    border-radius: 10px;
+    margin-top: 25px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1); /* "มิติ" (เงา) */
+}
+
+
+/* ---------------------------------
+  3. สไตล์ส่วน Features (สรุปบริการ)
+  (อ้างอิงจากภาพ 152326.jpg)
+--------------------------------- 
+*/
+.features {
+    background-color: var(--color-tan-light); /* พื้นหลังสีคาราเมลอ่อน */
+    padding: 80px 0;
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+/* ⬇️ หัวข้อ "Wedding Bliss Planner" ⬇️ */
+.features-title {
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 60px;
+    color: var(--color-text);
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1); /* (เพิ่ม 3 มิติเล็กน้อย) */
+}
+
+/* ⬇️ ตาราง 3 คอลัมน์ (ข้อความ / Laptop / ข้อความ) ⬇️ */
+.features-grid {
+    display: grid;
+    /* (ซ้าย 1 ส่วน, กลาง 1.5 ส่วน, ขวา 1 ส่วน) */
+    grid-template-columns: 1fr 1.5fr 1fr; 
+    gap: 40px;
+    align-items: center;
+}
+
+/* ⬇️ รูป Laptop (ตรงกลาง) ⬇️ */
+.feature-col-center img {
+    width: 100%;
+}
+
+/* ⬇️ "กรอบข้อความสวยๆ" (ซ้ายและขวา) ⬇️ */
+.feature-item {
+    background-color: var(--color-white); /* กรอบสีขาว */
+    padding: 30px;
+    border-radius: 10px;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* "มิติ" (เงา) */
+    margin-bottom: 25px; /* เว้นระยะห่างระหว่าง 2 กล่อง */
+    
+    /* ⬇️ เพิ่มลูกเล่น Hover (ขยับ + เงาเข้ม) ⬇️ */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-item:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 30px rgba(0, 0, 0, 0.12);
+}
+
+/* ⬇️ จัดข้อความในกรอบ ⬇️ */
+.feature-col-left .feature-item {
+    text-align: right;
+}
+.feature-col-right .feature-item {
+    text-align: left;
+}
+
+.feature-item h4 {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+    color: var(--color-text);
+}
+.feature-item p {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    font-size: 0.95rem;
+    margin: 0;
+}
+
+
+/* ⬇️ อันนี้ของหน้าpicandvideo ⬇️ */
+/* ---------------------------------
+  4. สไตล์ส่วน Our Culinary Masterpieces (Food Showcase)
+  (มีลูกเล่น Pop-up รูปภาพ)
+--------------------------------- 
+*/
+
+/* ---------------------------------
+  7. สไตล์ส่วน Cooking Together With The Expert
+  (อ้างอิงจากภาพ 142331.jpg)
+--------------------------------- 
+*/
+
+.cooking-expert-section {
+    /* ⬇️ พื้นหลังสีขาว (เพื่อให้โทนคาราเมล/เงาดูชัดขึ้น) ⬇️ */
+    background-color: var(--color-white); 
+    padding: 100px 0;
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+/* ⬇️ ตาราง 2 คอลัมน์ ⬇️ */
+.expert-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 1fr; /* (ให้รูปเชฟกว้างกว่าเล็กน้อย) */
+    gap: 80px;
+    align-items: center;
+}
+
+/* ⬇️ คอลัมน์รูปเชฟ (ซ้าย) ⬇️ */
+.expert-col.image-col {
+    position: relative;
+    /* ⬇️ ทำให้รูปมีกรอบนูนวงกลมและมิติ ⬇️ */
+    border-radius: 15px;
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15); /* เงาด้านนอก */
+}
+
+.expert-col.image-col img {
+    width: 100%;
+    /* ⬇️ ทำให้รูปเป็นรูปทรงที่น่าสนใจ (คล้ายในภาพ) ⬇️ */
+    border-radius: 15px;
+    object-fit: cover;
+    display: block;
+}
+
+/* ⬇️ "ตัวอักษรวิ่งรอบวงกลม" (Healthy Food - Best Chef) ⬇️ */
+.chef-label {
+    position: absolute;
+    top: -50px; /* ขยับขึ้นไปด้านบนของรูป */
+    left: -50px; /* ขยับไปด้านซ้ายของรูป */
+    width: 120px;
+    height: 120px;
+    z-index: 10;
+    /* ⬇️ เพิ่มพื้นหลังสีคาราเมลนวล ⬇️ */
+    background-color: rgba(255, 255, 255, 0.85); 
+    border-radius: 50%;
+    border: 3px solid var(--color-tan-dark);
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.chef-label svg {
+    width: 100%;
+    height: 100%;
+    /* ⬇️ สั่งให้ตัวอักษรหมุนช้าๆ ⬇️ */
+    animation: rotateText 15s linear infinite;
+}
+.chef-label textPath {
+    font-size: 10px;
+    fill: var(--color-tan-dark);
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+@keyframes rotateText {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+
+/* ⬇️ คอลัมน์เนื้อหา (ขวา) ⬇️ */
+.expert-col.content-col {
+    display: flex;
+    flex-direction: column;
+}
+
+.about-tag {
+    color: var(--color-tan-dark);
+    font-weight: 600;
+    letter-spacing: 2px;
+    font-size: 0.9rem;
+    margin-bottom: 5px;
+}
+
+/* ⬇️ หัวข้อใหญ่ ⬇️ */
+.expert-heading {
+    font-family: var(--font-heading);
+    font-size: 3.5rem;
+    line-height: 1.1;
+    margin-bottom: 25px;
+    color: var(--color-text);
+}
+
+.expert-intro {
+    color: var(--color-text-muted);
+    line-height: 1.7;
+    margin-bottom: 40px;
+}
+
+/* ⬇️ ตาราง 2 กล่องข้อความย่อย ⬇️ */
+.expert-features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+    margin-top: 15px;
+}
+
+/* ⬇️ "กรอบข้อความสวยๆ มีมิติ" (Master Chefs / Quality Food) ⬇️ */
+.feature-card {
+    background-color: var(--color-tan-light); /* พื้นหลังสีคาราเมลอ่อน */
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1); /* มิติ (เงา) */
+    
+    /* ⬇️ เพิ่มลูกเล่น Hover (ขยับ + เงาเข้ม) ⬇️ */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+.feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-title {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.feature-card p {
+    font-size: 0.9rem;
+    line-height: 1.6;
+    color: var(--color-text-muted);
+}
+
+.food-showcase {
+    background-color: var(--color-tan-light); /* ⬇️ พื้นหลังน้ำตาลอ่อน ⬇️ */
+    padding: 80px 0;
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+/* ⬇️ หัวข้อ (ใช้ section-title แทน features-title เพื่อความยืดหยุ่น) ⬇️ */
+.section-title {
+    font-family: var(--font-heading);
+    text-align: center;
+    font-size: 3rem;
+    margin-bottom: 60px;
+    color: var(--color-text);
+    text-shadow: 2px 2px 5px rgba(0,0,0,0.1);
+}
+
+/* ⬇️ ตารางรูปภาพอาหาร (ใช้ grid เดียวกับ gallery-grid เดิม) ⬇️ */
+.food-gallery-grid {
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* ปรับให้ยืดหยุ่นตามหน้าจอ */
+    gap: 30px;
+}
+
+/* ⬇️ กล่องอาหารแต่ละชิ้น (มีมิติ + กรอบนูนขาว) ⬇️ */
+.food-item {
+    background-color: rgba(255, 255, 255, 0.9); /* ⬇️ กล่องขาวโปร่งแสง ⬇️ */
+    border-radius: 15px;
+    overflow: hidden;
+    cursor: pointer; /* เปลี่ยนเมาส์เป็นรูปมือเมื่อชี้ */
+    
+    /* ⬇️ "กรอบนูนขาว มีมิติ สวย" ⬇️ */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.15), /* เงาหลัก */
+                0 0 0 8px rgba(255, 255, 255, 0.7); /* กรอบขาวนูน */
+    
+    border: 1px solid rgba(255, 255, 255, 0.5); /* เส้นขอบบางๆ */
+    
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+    text-align: center;
+    padding-bottom: 20px;
+    position: relative; /* สำหรับตำแหน่งของข้อความ */
+}
+
+.food-item:hover {
+    transform: translateY(-8px); /* ขยับขึ้นเล็กน้อยตอน Hover */
+    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.2),
+                0 0 0 8px rgba(255, 255, 255, 0.9); /* เงาและกรอบเข้มขึ้น */
+}
+
+.food-item img {
+    width: 100%;
+    height: 250px; /* กำหนดความสูงรูปภาพให้เท่ากัน */
+    object-fit: cover; /* ทำให้รูปเต็มกรอบแต่ไม่ยืด */
+    border-radius: 10px 10px 0 0; /* ขอบบนมน */
+    display: block;
+}
+
+/* ⬇️ ชื่ออาหาร ⬇️ */
+.food-title {
+    font-family: var(--font-heading);
+    font-size: 1.4rem;
+    color: var(--color-text);
+    margin: 20px 15px 10px 15px;
+    line-height: 1.3;
+}
+
+/* ⬇️ คำอธิบายอาหาร ⬇️ */
+.food-description {
+    font-size: 0.9rem;
+    color: var(--color-text-muted);
+    padding: 0 15px;
+    margin-bottom: 10px;
+}
+
+
+/* ---------------------------------
+  5. สไตล์สำหรับ Pop-up Image
+  (ตอนกดที่รูปภาพอาหาร)
+--------------------------------- 
+*/
+.image-popup {
+    position: fixed; /* ให้อยู่ด้านบนสุดของหน้าจอ */
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.8); /* พื้นหลังดำโปร่งแสง */
+    display: flex; /* จัดตำแหน่งตรงกลาง */
+    justify-content: center;
+    align-items: center;
+    z-index: 9999; /* ให้ Pop-up อยู่บนสุด */
+    
+    /* ⬇️ เริ่มต้นซ่อน Pop-up ⬇️ */
+    visibility: hidden;
+    opacity: 0;
+    transition: visibility 0.3s, opacity 0.3s ease-out;
+}
+
+.image-popup.active {
+    visibility: visible;
+    opacity: 1;
+}
+
+.popup-content {
+    background-color: var(--color-white);
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    position: relative;
+    max-width: 90%;
+    max-height: 90%;
+    overflow: auto; /* เผื่อรูปใหญ่เกิน */
+    text-align: center;
+    
+    /* ⬇️ ลูกเล่นเด้งเข้าตอนเปิด Pop-up ⬇️ */
+    transform: scale(0.9);
+    transition: transform 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.image-popup.active .popup-content {
+    transform: scale(1);
+}
+
+.popup-content img {
+    max-width: 100%;
+    max-height: 60vh; /* จำกัดความสูงไม่ให้เกินจอมากไป */
+    display: block;
+    margin: 0 auto 20px auto;
+    border-radius: 10px;
+}
+
+.popup-caption {
+    font-family: var(--font-body);
+    font-size: 1.1rem;
+    color: var(--color-text);
+    margin-top: 10px;
+}
+
+/* ⬇️ ปุ่มปิด Pop-up ⬇️ */
+.close-btn {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    color: #888;
+    font-size: 2.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: color 0.3s ease;
+}
+.close-btn:hover {
+    color: var(--color-tan-dark);
+}
+
+/*
+======================================================
+  🟢 [เพิ่ม] โค้ดสำหรับ Scroll to Top (ปุ่มย้อนกลับขึ้นข้างบน) 🟢
+====================================================== 
+*/
+
+.scroll-to-top-btn {
+    position: fixed; /* ทำให้ปุ่มลอยอยู่กับที่ */
+    bottom: 20px; /* ระยะห่างจากด้านล่าง */
+    right: 20px; /* ระยะห่างจากด้านขวา */
+    width: 40px; /* ความกว้างของปุ่ม */
+    height: 80px; /* ความสูงของปุ่ม (ให้เป็นแนวตั้ง) */
+    
+    /* ⬇️ ไล่สีน้ำตาลจากเข้มไปอ่อน (จากบนลงล่าง) ⬇️ */
+    background: linear-gradient(to bottom, var(--color-tan-dark), var(--color-tan-medium)); 
+    
+    color: var(--color-white); /* สีของลูกศร */
+    
+    /* ใช้ Flexbox จัดตำแหน่งลูกศร */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    
+    font-size: 20px; /* ขนาดของลูกศร */
+    border-radius: 5px; /* ทำให้มุมปุ่มโค้งมนเล็กน้อย */
+    cursor: pointer; /* เปลี่ยนเมาส์เป็นรูปนิ้วชี้เมื่อวางบนปุ่ม */
+    text-decoration: none; /* ลบขีดเส้นใต้ */
+    
+    /* ⬇️ ควบคุมการแสดงผล (ซ่อนไว้ตอนแรก) ⬇️ */
+    visibility: hidden; 
+    opacity: 0; 
+    transition: opacity 0.3s ease-in-out, visibility 0.3s;
+    z-index: 1000; /* ให้ปุ่มอยู่เหนือองค์ประกอบอื่น */
+}
+
+/* แสดงปุ่มเมื่อมีคลาส 'show' (สั่งโดย JavaScript) */
+.scroll-to-top-btn.show {
+    visibility: visible;
+    opacity: 1; 
+}
+
+/* เพิ่ม Effect เมื่อเอาเมาส์ไปวางบนปุ่ม */
+.scroll-to-top-btn:hover {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.3); /* เพิ่มเงาเล็กน้อย */
+    transform: scale(1.05); /* ขยายใหญ่ขึ้นเล็กน้อย */
+}
+
+
+/* ---------------------------------
+  8. สไตล์ส่วน Venue Showcase (สถานที่แต่งงาน)
+  (อ้างอิงจากภาพ 142313.jpg)
+--------------------------------- 
+*/
+
+.venue-showcase {
+    background-color: var(--color-white); /* ⬇️ พื้นหลังสีขาว ⬇️ */
+    padding: 100px 0; 
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+.showcase-title {
+    /* ⬇️ หัวข้อแบบมืออาชีพ (ใช้ section-title ที่เราทำไว้) ⬇️ */
+    margin-bottom: 80px; 
+}
+
+/* ⬇️ Grid หลัก 2 คอลัมน์ ⬇️ */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr; /* รูปภาพเล็กกว่าเนื้อหาเล็กน้อย */
+    gap: 80px; /* เว้นช่องไฟให้กว้างขึ้น */
+    align-items: flex-start;
+}
+
+/* ⬇️ คอลัมน์รูปภาพ ⬇️ */
+.showcase-image-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ⬇️ "กรอบนูนขาว มีมิติ สวย" สำหรับรูปหลัก ⬇️ */
+.image-frame-3d {
+    background-color: var(--color-white); /* ⬇️ กรอบขาว ⬇️ */
+    padding: 15px; 
+    border-radius: 15px;
+    
+    /* ⬇️ มิติ/เงา (ใช้ Box-Shadow 2 ชั้นเพื่อให้ดูนูน) ⬇️ */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 
+                0 0 0 5px rgba(255, 255, 255, 0.8); 
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.image-frame-3d:hover {
+    transform: translateY(-8px); /* ⬇️ ลูกเล่นเด้งขึ้นเมื่อชี้ ⬇️ */
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 5px rgba(255, 255, 255, 1);
+}
+
+.image-frame-3d img {
+    width: 100%;
+    height: 400px; /* ความสูงของรูปหลัก */
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* ⬇️ รูปย่อย 2 รูปด้านล่าง ⬇️ */
+.mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.mini-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.mini-img:hover {
+    transform: scale(1.05); /* ลูกเล่นขยายเล็กน้อย */
+}
+
+
+/* ⬇️ คอลัมน์ข้อความ (กรอบโปร่งแสง) ⬇️ */
+.venue-text-box {
+    /* ⬇️ สีน้ำตาลคาราเมลนวลโปร่งแสง ⬇️ */
+    background-color: rgba(233, 226, 217, 0.8); /* ใช้ var(--color-tan-medium) ที่มี opacity */
+    padding: 45px;
+    border-radius: 15px;
+    
+    /* ⬇️ มิติ/เงา ⬇️ */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.text-tag {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: var(--color-tan-dark);
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.venue-subtitle {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-text);
+    margin-bottom: 20px;
+}
+
+.venue-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* ⬇️ สไตล์ตารางสถิติ ⬇️ */
+.venue-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 20px 0;
+    border-top: 1px dashed var(--color-border);
+    border-bottom: 1px dashed var(--color-border);
+}
+.stat-item h4 {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-tan-dark);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.stat-item p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* ⬇️ ปุ่ม View Full Details ⬇️ */
+.view-details-btn {
+    display: inline-block;
+    width: auto;
+}
+
+/* ---------------------------------
+  8. สไตล์ส่วน Venue Showcase (สถานที่แต่งงาน) - เพิ่มลวดลายสีสัน
+  (อ้างอิงจากภาพ 142313.jpg และ 083125.jpg)
+--------------------------------- 
+*/
+
+.venue-showcase {
+    /* ⬇️ [แก้ไข] เปลี่ยนจาก --color-white เป็นสีน้ำตาลคาราเมลเข้ม ⬇️ */
+    background-color: var(--color-tan-medium); 
+    padding: 100px 0; 
+    border-top: 2px solid var(--color-tan-dark); 
+    position: relative; /* ⬇️ สำคัญ: สำหรับตำแหน่งลวดลาย ⬇️ */
+    overflow: hidden; /* ป้องกันลวดลายล้นออกไป */
+    z-index: 1; /* ให้เนื้อหาอยู่บนลวดลาย */
+}
+
+/* ⬇️ [เพิ่ม] ลวดลายสีม่วง/เหลือง (Pattern 1: วงกลม/โค้ง) ⬇️ */
+.venue-showcase::before {
+    content: '';
+    position: absolute;
+    top: -50px;
+    left: -100px;
+    width: 300px;
+    height: 300px;
+    background-color: #8A2BE2; /* สีม่วง (BlueViolet) */
+    border-radius: 50%; /* ทำเป็นวงกลม */
+    opacity: 0.1;
+    z-index: -1; /* ให้อยู่ด้านหลังเนื้อหา */
+    
+    /* ⬇️ [ลูกเล่น Pop-in] ⬇️ */
+    transform: scale(0); 
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.venue-showcase:hover::before {
+    transform: scale(1); /* ขยายเข้ามาเมื่อเมาส์ชี้ */
+}
+
+/* ⬇️ [เพิ่ม] ลวดลายสีส้ม/เหลือง (Pattern 2: สี่เหลี่ยมบิดเบี้ยว) ⬇️ */
+.venue-showcase::after {
+    content: '';
+    position: absolute;
+    bottom: 50px;
+    right: -150px;
+    width: 400px;
+    height: 250px;
+    background: linear-gradient(135deg, #FFD700, #FFA500); /* ไล่เฉดเหลือง-ส้ม */
+    transform: rotate(15deg); /* บิดเบี้ยวเล็กน้อย */
+    border-radius: 30px;
+    opacity: 0.15;
+    z-index: -1;
+    
+    /* ⬇️ [ลูกเล่น Pop-in] ⬇️ */
+    transform: translateX(100%) rotate(15deg); 
+    transition: transform 1s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.venue-showcase:hover::after {
+    transform: translateX(0) rotate(15deg); /* เลื่อนเข้ามาเมื่อเมาส์ชี้ */
+}
+
+
+.showcase-title {
+    margin-bottom: 80px; 
+}
+
+/* ⬇️ Grid หลัก 2 คอลัมน์ ⬇️ */
+.showcase-grid {
+    display: grid;
+    grid-template-columns: 1fr 1.1fr; 
+    gap: 80px; 
+    align-items: flex-start;
+}
+
+/* ⬇️ คอลัมน์รูปภาพ ⬇️ */
+.showcase-image-col {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+/* ⬇️ "กรอบนูนขาว มีมิติ สวย" สำหรับรูปหลัก ⬇️ */
+.image-frame-3d {
+    background-color: var(--color-white); 
+    padding: 15px; 
+    border-radius: 15px;
+    
+    /* ⬇️ มิติ/เงา (ใช้ Box-Shadow 2 ชั้นเพื่อให้ดูนูน) ⬇️ */
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2), 
+                0 0 0 5px rgba(255, 255, 255, 0.8); 
+    
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+}
+.image-frame-3d:hover {
+    transform: translateY(-8px); 
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.3),
+                0 0 0 5px rgba(255, 255, 255, 1);
+}
+
+.image-frame-3d img {
+    width: 100%;
+    height: 400px; 
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+}
+
+/* ⬇️ รูปย่อย 2 รูปด้านล่าง ⬇️ */
+.mini-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+}
+.mini-img {
+    width: 100%;
+    height: 150px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+}
+.mini-img:hover {
+    transform: scale(1.05); 
+}
+
+
+/* ⬇️ คอลัมน์ข้อความ (กรอบโปร่งแสง) ⬇️ */
+.venue-text-box {
+    /* ⬇️ สีน้ำตาลคาราเมลนวลโปร่งแสง ⬇️ */
+    background-color: rgba(233, 226, 217, 0.8); 
+    padding: 45px;
+    border-radius: 15px;
+    
+    /* ⬇️ มิติ/เงา ⬇️ */
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+}
+
+.text-tag {
+    font-family: var(--font-body);
+    font-size: 0.85rem;
+    color: #8A2BE2; /* ⬇️ ใช้สีม่วงกับ tag เพื่อให้เข้ากับลวดลาย ⬇️ */
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    display: block;
+    margin-bottom: 10px;
+}
+
+.venue-subtitle {
+    font-family: var(--font-heading);
+    font-size: 2.5rem;
+    color: var(--color-text);
+    margin-bottom: 20px;
+}
+
+.venue-description {
+    font-size: 1rem;
+    color: var(--color-text-muted);
+    line-height: 1.8;
+    margin-bottom: 40px;
+}
+
+/* ⬇️ สไตล์ตารางสถิติ ⬇️ */
+.venue-stats {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 40px;
+    padding: 20px 0;
+    border-top: 1px dashed var(--color-border);
+    border-bottom: 1px dashed var(--color-border);
+}
+.stat-item h4 {
+    font-family: var(--font-body);
+    font-size: 0.9rem;
+    color: var(--color-tan-dark);
+    text-transform: uppercase;
+    margin-bottom: 5px;
+}
+.stat-item p {
+    font-size: 1.3rem;
+    font-weight: 600;
+    color: var(--color-text);
+}
+
+/* ⬇️ ปุ่ม View Full Details ⬇️ */
+.view-details-btn {
+    display: inline-block;
+    width: auto;
+}
+
+/* ---------------------------------
+  10. สไตล์ส่วน Photo Gallery (Gallery Grid 8 ช่อง)
+  (อ้างอิงจากภาพ 100941.jpg, โทนน้ำตาลเข้มตัดนวลขาว)
+--------------------------------- 
+*/
+
+.photo-gallery-section {
+    /* ⬇️ พื้นหลังสีน้ำตาลคาราเมลเข้ม ⬇️ */
+    background-color: var(--color-tan-medium); 
+    padding: 100px 0;
+    border-top: 2px solid var(--color-tan-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.gallery-grid-title {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 60px;
+}
+
+/* ⬇️ Grid หลัก 4 คอลัมน์ ⬇️ */
+.gallery-4-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 30px;
+}
+
+/* ⬇️ ไอเทมแต่ละกล่อง (มีมิติ นูน ป๊อป) ⬇️ */
+.gallery-item {
+    background-color: var(--color-white); /* ⬇️ พื้นหลังนวลขาว ⬇️ */
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    position: relative;
+    cursor: pointer;
+    
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.4s ease;
+}
+
+.gallery-item:hover {
+    transform: translateY(-8px); /* ⬇️ ลูกเล่นป๊อป/เด้ง ⬇️ */
+    box-shadow: 0 15px 40px rgba(0, 0, 0, 0.2); 
+}
+
+/* ⬇️ กรอบรูปภาพ ⬇️ */
+.item-frame {
+    overflow: hidden;
+    line-height: 0;
+    
+    /* ⬇️ เพิ่มลูกเล่นกรอบนูน (โดยใช้ padding/shadow ใน item-frame) ⬇️ */
+    background-color: #f0f0f0; 
+}
+.item-frame img {
+    width: 100%;
+    height: 250px;
+    object-fit: cover;
+    display: block;
+    
+    /* ⬇️ ลูกเล่นซูมเล็กน้อยตอน Hover ⬇️ */
+    transition: transform 0.5s ease-out;
+}
+.gallery-item:hover .item-frame img {
+    transform: scale(1.05);
+}
+
+
+/* ⬇️ ส่วนข้อความใต้รูป ⬇️ */
+.item-info {
+    padding: 20px 15px;
+    text-align: center;
+}
+.item-info h4 {
+    font-family: var(--font-heading);
+    font-size: 1.2rem;
+    color: var(--color-text);
+    margin-bottom: 5px;
+}
+.item-info p {
+    font-size: 0.85rem;
+    color: var(--color-text-muted);
+}
+
+/* ⬇️ ปุ่ม View Icon (Magnifying Glass) ⬇️ */
+.view-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(192, 169, 142, 0.7); /* ⬇️ สีน้ำตาลคาราเมลโปร่งแสง ⬇️ */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+.gallery-item:hover .view-icon {
+    opacity: 1;
+}
+.view-icon i {
+    font-size: 2.5rem;
+    color: var(--color-white);
+    background-color: rgba(0, 0, 0, 0.3);
+    border-radius: 50%;
+    padding: 15px;
+}
+
+/* ⬇️ [เพิ่ม] ลูกเล่นพื้นหลัง (Pattern) ⬇️ */
+.photo-gallery-section::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    /* ⬇️ ใช้ pattern จุดไข่ปลาสีอ่อนๆ ⬇️ */
+    background-image: radial-gradient(var(--color-border) 1px, transparent 0);
+    background-size: 20px 20px;
+    opacity: 0.5;
+    z-index: 0;
+}
+
+/* ---------------------------------
+  11. สไตล์ส่วน Timeline (ลำดับเรื่องราว)
+  (อ้างอิงจากภาพ 103342.jpg, โทนน้ำตาล)
+--------------------------------- 
+*/
+
+.timeline-section {
+    background-color: var(--color-tan-light); /* ⬇️ พื้นหลังสีนวล/คาราเมลอ่อน ⬇️ */
+    padding: 100px 0;
+    border-top: 2px solid var(--color-tan-dark); /* เส้นคั่นสีเข้ม */
+}
+
+/* ⬇️ หัวข้อหลัก ⬇️ */
+.timeline-main-title {
+    font-family: var(--font-heading);
+    color: var(--color-text);
+    text-align: center;
+    font-size: 3.5rem;
+    margin-bottom: 60px;
+}
+
+/* ⬇️ โครงสร้างหลักของ Timeline ⬇️ */
+.timeline-container {
+    position: relative;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* ⬇️ เส้นแบ่งเวลาตรงกลาง ⬇️ */
+.timeline-container::after {
+    content: '';
+    position: absolute;
+    width: 2px; /* ความหนาของเส้น */
+    background-color: var(--color-tan-dark); /* สีน้ำตาลเข้ม */
+    top: 0;
+    bottom: 0;
+    left: 50%;
+    margin-left: -1px; /* จัดกึ่งกลางเป๊ะๆ */
+}
+
+/* ⬇️ ไอเทมแต่ละชิ้นใน Timeline ⬇️ */
+.timeline-item {
+    padding: 10px 40px;
+    position: relative;
+    width: 50%; /* แต่ละชิ้นใช้พื้นที่ครึ่งเดียว */
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end; /* จัดให้อยู่ขอบด้านนอก */
+    margin: 20px 0; /* เว้นช่องไฟระหว่างไอเทม */
+}
+
+/* ⬇️ จุดวงกลมบนเส้น Timeline ⬇️ */
+.timeline-item::after {
+    content: '';
+    position: absolute;
+    width: 20px;
+    height: 20px;
+    right: -10px; /* วางคร่อมเส้นกลาง */
+    background-color: var(--color-white);
+    border: 2px solid var(--color-tan-dark);
+    top: 50%;
+    transform: translateY(-50%);
+    border-radius: 50%;
+    z-index: 1; /* ให้อยู่บนเส้น */
+}
+
+/* ⬇️ ไอเทมฝั่งซ้าย (Content/Image) ⬇️ */
+.timeline-item.right-to-left {
+    left: 0;
+    justify-content: flex-start;
+}
+.timeline-item.right-to-left::after {
+    left: auto;
+    right: -10px;
+}
+
+/* ⬇️ ไอเทมฝั่งขวา (Content/Image) ⬇️ */
+.timeline-item.left-to-right {
+    left: 50%;
+    justify-content: flex-start;
+}
+.timeline-item.left-to-right::after {
+    left: -10px; /* วางคร่อมเส้นกลาง */
+    right: auto;
+}
+
+/* ⬇️ กล่องข้อความ (Background สีน้ำตาล) ⬇️ */
+.timeline-content-box {
+    background-color: var(--color-tan-medium); /* ⬇️ สีน้ำตาลคาราเมล ⬇️ */
+    padding: 25px;
+    border-radius: 10px;
+    color: var(--color-text);
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1); /* มิติ (เงา) */
+    width: 100%;
+}
+.timeline-content-box h3 {
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    color: var(--color-tan-dark); /* สีน้ำตาลเข้ม */
+    margin-bottom: 5px;
+}
+.timeline-content-box .date {
+    display: block;
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 10px;
+}
+.timeline-content-box p {
+    font-size: 0.95rem;
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* ⬇️ รูปภาพ (Image Box) ⬇️ */
+.timeline-image-box {
+    width: 100%;
+    max-width: 250px;
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); /* มิติ (เงา) */
+    cursor: pointer;
+    
+    /* ⬇️ ลูกเล่น Hover (Pop-up/เด้ง) ⬇️ */
+    transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.timeline-image-box:hover {
+    transform: scale(1.05);
+}
+
+.timeline-image {
+    width: 100%;
+    height: 200px; /* กำหนดความสูงรูปภาพ */
+    object-fit: cover;
+    display: block;
+}
+
+/* ⬇️ จัดวางรูปภาพ/ข้อความเมื่ออยู่ฝั่งซ้าย/ขวา ⬇️ */
+.timeline-item.right-to-left .timeline-image-box {
+    order: 1; /* รูปภาพอยู่ซ้าย */
+    margin-right: 20px;
+}
+.timeline-item.right-to-left .timeline-content-box {
+    order: 2; /* ข้อความอยู่ขวา */
+    text-align: left;
+}
+
+.timeline-item.left-to-right .timeline-image-box {
+    order: 2; /* รูปภาพอยู่ขวา */
+    margin-left: 20px;
+}
+.timeline-item.left-to-right .timeline-content-box {
+    order: 1; /* ข้อความอยู่ซ้าย */
+    text-align: right;
+}
+
+/* ⬇️ [สำคัญ!] จัดให้ element ที่อยู่คนละฝั่ง อยู่ในตำแหน่งที่ถูกต้อง ⬇️ */
+.timeline-item.right-to-left {
+    transform: translateX(0%);
+    justify-content: flex-start;
+}
+.timeline-item.left-to-right {
+    transform: translateX(-50%); /* ดันไปทางซ้ายครึ่งหนึ่ง */
+    justify-content: flex-end;
+}
+
+/* ---------------------------------
+  12. สไตล์ส่วน Photo Carousel (ภาพเลื่อนอัตโนมัติ)
+--------------------------------- 
+*/
+
+.photo-carousel-section {
+    background-color: var(--color-tan-medium); /* ⬇️ พื้นหลังสีน้ำตาลเข้ม ⬇️ */
+    padding: 80px 0;
+    border-top: 2px solid var(--color-tan-dark);
+}
+
+.carousel-title {
+    font-size: 2.8rem;
+    color: var(--color-text);
+    margin-bottom: 40px;
+}
+
+/* ⬇️ โครงสร้าง Carousel ⬇️ */
+.carousel-track-container {
+    overflow: hidden; /* ⬇️ [สำคัญ] ซ่อนส่วนที่เกินจากกรอบ ⬇️ */
+    padding: 20px 0; /* เว้นที่ว่างด้านบน/ล่างสำหรับเงา */
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.1); /* มิติ (เงาด้านใน) */
+    border-radius: 10px;
+}
+
+.carousel-track {
+    display: flex;
+    width: fit-content; 
+    animation: scroll-loop 30s linear infinite; /* ⬇️ สั่งให้เลื่อนอัตโนมัติ ⬇️ */
+}
+
+/* ⬇️ Animation สำหรับเลื่อนอัตโนมัติ ⬇️ */
+@keyframes scroll-loop {
+    0% { transform: translateX(0); }
+    100% { 
+        /* ⬇️ [สำคัญ] เลื่อนเท่ากับความกว้างของชุดรูปภาพหลัก (6 รูป) ⬇️ */
+        /* (ค่านี้จะถูกปรับใน JS แต่ใช้ค่าประมาณนี้ก่อน) */
+        transform: translateX(calc(-100% / 8 * 6)); 
+    }
+}
+
+.carousel-slide {
+    flex: 0 0 auto; /* ป้องกันไม่ให้ภาพยืด/หด */
+    width: calc(100vw / 6 - 20px); /* ⬇️ [สำคัญ] ขนาดของแต่ละช่อง ⬇️ */
+    margin: 0 10px;
+    position: relative;
+}
+
+.carousel-image {
+    width: 100%;
+    height: 350px;
+    object-fit: cover;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2); /* ⬇️ มิติ (เงา) ⬇️ */
+    transition: transform 0.3s ease;
+}
+
+.carousel-image:hover {
+    transform: scale(1.05); /* ลูกเล่นซูมเมื่อชี้ */
+}
+
+/* ⬇️ หยุด Animation เมื่อเมาส์ชี้ ⬇️ */
+.carousel-track-container:hover .carousel-track {
+    animation-play-state: paused;
+}
+
+/* ---------------------------------
+  13. สไตล์ส่วน Scroll-to-Top Button (ปุ่มเลื่อนขึ้น)
+--------------------------------- 
+*/
+
+.scroll-to-top-btn {
+    position: fixed; /* ⬇️ ตำแหน่งอยู่กับที่ ⬇️ */
+    bottom: 30px;
+    right: 30px;
+    z-index: 1000; /* ให้อยู่บนสุด */
+    
+    width: 50px;
+    height: 50px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    
+    /* ⬇️ [ดีไซน์] ไล่สีน้ำตาลเข้มไปขาว ⬇️ */
+    background: linear-gradient(135deg, var(--color-tan-dark), var(--color-white));
+    
+    /* ⬇️ [มิติ] เงาแบบนูน ⬇️ */
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.25);
+    
+    /* ⬇️ ดีไซน์ไอคอน ⬇️ */
+    color: var(--color-text);
+    font-size: 1.2rem;
+    
+    /* ⬇️ ควบคุมการแสดงผล/ซ่อน ⬇️ */
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease, visibility 0.3s ease, transform 0.3s ease;
+}
+
+.scroll-to-top-btn:hover {
+    /* ⬇️ ลูกเล่นเมื่อชี้เมาส์ ⬇️ */
+    transform: translateY(-3px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+}
+
+/* คลาสที่ JavaScript จะสั่งให้แสดงเมื่อเลื่อนหน้าจอลงมา */
+.scroll-to-top-btn.show {
+    opacity: 1;
+    visibility: visible;
+}
+
